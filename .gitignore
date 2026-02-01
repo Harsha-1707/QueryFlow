@@ -1,0 +1,29 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Vector DB
+chroma_db/
+
+# Large Model Files
+Mistral-7B-v0.2-Model-Files/
+*.bin
+*.pth
+*.h5
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Output & Temp
+output_files/
+Temp_Images/
