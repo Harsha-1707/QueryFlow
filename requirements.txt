@@ -10,3 +10,4 @@ pandas
 pymupdf
 nltk
 rouge-score
+torchvision --index-url https://download.pytorch.org/whl/cpu
