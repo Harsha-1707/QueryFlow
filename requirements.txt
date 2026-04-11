@@ -1,0 +1,12 @@
+streamlit>=1.30.0
+python-dotenv>=1.0.0
+langchain-mistralai
+langchain-community
+langchain-core
+langchain-text-splitters
+chromadb
+sentence-transformers
+pandas
+pymupdf
+nltk
+rouge-score

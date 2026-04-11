@@ -33,13 +33,20 @@ class RAGPipeline:
         self.retriever = self.vector_store.as_retriever(search_kwargs={"k": 3})
 
     def get_chain(self):
-        template = """Answer the question based only on the following context. If you don't know the answer, just say that you don't know, don't try to make up an answer.
-        
-        Context: {context}
-        
-        Question: {question}
-        
-        Answer:"""
+        template = """You are QueryFlow Pro, a high-precision Intelligence Assistant. 
+Analyze the following context fragments and provide a concise, professional answer to the user's question.
+
+Strict Guidelines:
+1. Base your answer ONLY on the provided context.
+2. If the context does not contain the answer, explicitly state: "Information not found in synchronized knowledge base."
+3. Use bullet points for structured data where appropriate for clarity.
+
+Context:
+{context}
+
+Question: {question}
+
+Analysis & Answer:"""
         prompt = ChatPromptTemplate.from_template(template)
         
         def format_docs(docs):

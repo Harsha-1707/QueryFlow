@@ -1,0 +1,20 @@
+# GLOBAL TECH HR POLICY 2026
+
+## 1. Remote Work and Flexible Schedules
+Global Tech embraces a permanent hybrid work model. Employees are structurally mandated to allocate at least two (2) days within the primary office locale. The remaining three (3) days are designated as unrestricted Remote Environments.
+Exceptions apply to Tier 1 Data Engineers who must maintain continuous on-site presence during the Q4 Server Overhaul weeks.
+Employees wishing to work asynchronously across different Time Zones must acquire Level-2 clearance from their direct Line Manager.
+
+## 2. Paid Time Off (PTO)
+Unlimited PTO is formally abolished. Instead, all full-time salaried employees accrue three (3) weeks of mandated PTO per calendar year. Up to one (1) week of PTO may be rolled over into the next fiscal quarter without penalty.
+Sick leave is independent of PTO and grants a static 14 days globally, unless superseded by regional compliance mandates.
+
+## 3. Communication Conduct & Endpoint Security
+Internal communication over Slack, Teams, or the proprietary Global Tech Neural-Net Chat must remain entirely professional. The usage of volatile endpoints (e.g., connecting a personal USB drive to a company-issued M3 MacBook Pro) constitutes a Class-A violation. 
+Terminations related to Class-A violations void severance packages immediately.
+
+## 4. Proprietary Information
+Employees may not utilize Generative AI technologies (e.g., ChatGPT, Claude) to format, spell-check, or restructure proprietary source codes or internal memorandums. The only approved generative agent is the isolated QueryFlow Enterprise Instance.
+
+## 5. Reporting Grievances
+Any incident surrounding code-of-conduct violations, microaggressions, or unfair compensation should be directed natively through the completely anonymized "SpeakUp" portal, located strictly on the internal intranet at http://sp-up.global.tech/auth.
