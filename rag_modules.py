@@ -28,7 +28,8 @@ class RAGPipeline:
         self.vector_store = Chroma.from_documents(
             documents=splits,
             embedding=self.embeddings,
-            persist_directory="./chroma_db"
+            persist_directory="./chroma_db",
+            collection_metadata={"hnsw:space": "cosine"}
         )
         self.retriever = self.vector_store.as_retriever(search_kwargs={"k": 3})
 
@@ -49,19 +50,29 @@ Question: {question}
 Analysis & Answer:"""
         prompt = ChatPromptTemplate.from_template(template)
         
-        def format_docs(docs):
-            return "\n\n".join(doc.page_content for doc in docs)
-        
-        rag_chain = (
-            {"context": self.retriever | format_docs, "question": RunnablePassthrough()}
-            | prompt
-            | self.llm
-            | StrOutputParser()
-        )
-        return rag_chain
+        return prompt | self.llm | StrOutputParser()
 
     def query(self, question):
-        if not self.retriever:
-            return "Retriever not initialized. Please load documents first."
+        if not self.retriever or not self.vector_store:
+            return {"answer": "Retriever not initialized. Please load documents first.", "confidence": 0.0}
+        
+        # Retrieval with scores
+        docs_with_scores = self.vector_store.similarity_search_with_relevance_scores(question, k=3)
+        
+        if not docs_with_scores:
+            return {"answer": "Information not found in synchronized knowledge base.", "confidence": 0.0}
+
+        # Calculate average confidence score
+        # Chroma relevance scores are usually between 0 and 1
+        avg_score = sum(score for _, score in docs_with_scores) / len(docs_with_scores)
+        
+        context = "\n\n".join(doc.page_content for doc, _ in docs_with_scores)
+        
         chain = self.get_chain()
-        return chain.invoke(question)
+        answer = chain.invoke({"context": context, "question": question})
+        
+        return {
+            "answer": answer,
+            "confidence": max(0.0, min(1.0, avg_score)),
+            "retrieved_docs": [doc.page_content for doc, _ in docs_with_scores]
+        }

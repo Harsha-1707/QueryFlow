@@ -27,3 +27,4 @@ Thumbs.db
 # Output & Temp
 output_files/
 Temp_Images/
+evaluation_results.csv

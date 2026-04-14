@@ -229,6 +229,17 @@ with chat_container:
             
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
+            if "confidence" in message:
+                confidence = message["confidence"]
+                conf_color = "#4ade80" if confidence > 0.7 else "#facc15" if confidence > 0.4 else "#f87171"
+                st.markdown(f"""
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="flex-grow: 1; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px;">
+                        <div style="width: {confidence*100}%; height: 100%; background: {conf_color};"></div>
+                    </div>
+                    <span style="color: {conf_color}; font-size: 0.7rem;">{confidence*100:.0f}%</span>
+                </div>
+                """, unsafe_allow_html=True)
             st.markdown(message["content"])
 
 if prompt := st.chat_input("Ask about policies, benefits, or response playbooks..."):
@@ -243,13 +254,27 @@ if prompt := st.chat_input("Ask about policies, benefits, or response playbooks.
             with st.spinner("Synthesizing answer..."):
                 start_time = time.time()
                 try:
-                    response = st.session_state.rag_pipeline.query(prompt)
+                    result = st.session_state.rag_pipeline.query(prompt)
                     latency = time.time() - start_time
                     st.session_state.latency_history.append(latency)
                     
-                    st.markdown(response)
+                    answer = result["answer"]
+                    confidence = result["confidence"]
+                    
+                    # Confidence Visual
+                    conf_color = "#4ade80" if confidence > 0.7 else "#facc15" if confidence > 0.4 else "#f87171"
+                    st.markdown(f"""
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <div style="flex-grow: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                            <div style="width: {confidence*100}%; height: 100%; background: {conf_color}; transition: width 0.5s ease-out;"></div>
+                        </div>
+                        <span style="color: {conf_color}; font-weight: 800; font-size: 0.8rem;">{confidence*100:.1f}% Confidence</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    st.markdown(answer)
                     st.caption(f"⏱️ Response generated in {latency:.2f}s")
-                    st.session_state.messages.append({"role": "assistant", "content": response})
+                    st.session_state.messages.append({"role": "assistant", "content": answer, "confidence": confidence})
                     st.rerun() # Refresh to update the latency chart
                 except Exception as e:
                     st.error(f"An error occurred: {e}")
